@@ -107,6 +107,14 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
+        # sqlite locks the whole file while writing. an artist page does a lot
+        # of writes plus slow spotify calls, so we wait longer for the lock and
+        # turn on WAL mode, which lets reads happen during writes. together
+        # these stop the "database is locked" error.
+        'OPTIONS': {
+            'timeout': 20,
+            'init_command': 'PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;',
+        },
     }
 }
 
