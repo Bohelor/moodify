@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — Moodify{% endblock %}
+
+{% block content %}
+<div class="section-title" style="text-transform:capitalize;">{{ title }}</div>
+
+{% if artists %}
+<div class="card-grid">
+    {% for artist in artists %}
+        {% include "music/_artist_card.html" with artist=artist %}
+    {% endfor %}
+</div>
+{% else %}
+    <p class="text-secondary">No artists found for this selection yet.</p>
+{% endif %}
+{% endblock %}

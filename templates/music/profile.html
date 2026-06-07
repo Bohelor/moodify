@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ profile_user.username }} — Moodify{% endblock %}
+
+{% block content %}
+<div class="profile-head">
+    {% if profile_user.profile.avatar %}
+        <img src="{{ profile_user.profile.avatar.url }}" class="avatar-lg" alt="avatar">
+    {% else %}
+        <div class="avatar-lg">{{ profile_user.username|first|upper }}</div>
+    {% endif %}
+    <div>
+        <div class="detail-kind">Profile</div>
+        <h1 class="detail-title" style="font-size:2.2rem;">{{ profile_user.username }}</h1>
+        {% if profile_user.profile.bio %}<p class="text-secondary mb-1">{{ profile_user.profile.bio }}</p>{% endif %}
+        {% if profile_user.profile.favourite_mood %}
+            <span class="pill pill-accent text-capitalize">Mood: {{ profile_user.profile.favourite_mood }}</span>
+        {% endif %}
+        <div class="profile-stats">
+            <b>{{ profile_user.profile.get_followers.count }}</b> followers ·
+            <b>{{ profile_user.profile.get_following.count }}</b> following
+        </div>
+
+        <div class="mt-3">
+        {% if user.is_authenticated %}
+            {% if user == profile_user %}
+                <a href="{% url 'edit_profile' %}" class="btn btn-outline-light rounded-pill px-4">
+                    <i class="bi bi-pencil"></i> Edit profile
+                </a>
+            {% else %}
+                <form method="post" action="{% url 'toggle_follow' profile_user.username %}">
+                    {% csrf_token %}
+                    {% if is_following %}
+                        <button class="btn btn-outline-light rounded-pill px-4">Following</button>
+                    {% else %}
+                        <button class="btn btn-accent rounded-pill px-4">Follow</button>
+                    {% endif %}
+                </form>
+            {% endif %}
+        {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="section-title">Recent favourites</div>
+<div class="row-list">
+    {% for fav in favourites %}
+    <div class="list-row">
+        <div class="d-flex align-items-center gap-3">
+            {% if fav.kind == 'artist' %}<i class="bi bi-person-fill text-secondary"></i>
+            {% elif fav.kind == 'album' %}<i class="bi bi-vinyl text-secondary"></i>
+            {% else %}<i class="bi bi-music-note-beamed text-secondary"></i>{% endif %}
+            <span class="lead">
+                {% if fav.kind == 'artist' %}{{ fav.item.name }}{% else %}{{ fav.item.title }}{% endif %}
+            </span>
+        </div>
+        <span class="sub text-capitalize">{{ fav.kind }}</span>
+    </div>
+    {% empty %}
+        <p class="text-secondary">No favourites yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

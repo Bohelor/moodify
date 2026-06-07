@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Moodify — Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Discover music by mood</h1>
+    <p>Search Spotify, save favourites, and see what others are listening to.</p>
+    <a href="{% url 'search' %}" class="btn btn-accent btn-lg rounded-pill px-4">
+        <i class="bi bi-search"></i> Start searching
+    </a>
+</section>
+
+<div class="section-title">Browse by mood</div>
+<div>
+    {% for mood in moods %}
+        <a href="{% url 'browse_mood' mood %}" class="mood-pill">{{ mood }}</a>
+    {% endfor %}
+</div>
+
+<div class="section-title">Browse by genre</div>
+<div>
+    {% for genre in genres %}
+        <a href="{% url 'browse_genre' genre %}" class="pill">{{ genre }}</a>
+    {% endfor %}
+</div>
+
+<div class="section-title">Popular right now</div>
+{% if popular_artists %}
+<div class="card-grid">
+    {% for artist in popular_artists %}
+        {% include "music/_artist_card.html" with artist=artist %}
+    {% endfor %}
+</div>
+{% else %}
+    <p class="text-secondary">No artists yet. Run <code>python manage.py seed_data</code> to load samples.</p>
+{% endif %}
+{% endblock %}

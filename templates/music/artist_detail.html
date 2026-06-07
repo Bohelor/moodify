@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ artist.name }} — Moodify{% endblock %}
+
+{% block content %}
+<div class="detail-header">
+    {% if artist.image_url %}
+        <img src="{{ artist.image_url }}" class="detail-cover round" alt="{{ artist.name }}">
+    {% else %}
+        <div class="detail-cover round d-flex align-items-center justify-content-center">
+            <i class="bi bi-person-fill" style="font-size:5rem;color:#555;"></i>
+        </div>
+    {% endif %}
+
+    <div class="flex-grow-1">
+        <div class="detail-kind">Artist</div>
+        <h1 class="detail-title">{{ artist.name }}</h1>
+        <div class="mb-3">
+            {% for genre in artist.genres %}
+                <a href="{% url 'browse_genre' genre %}" class="pill">{{ genre }}</a>
+            {% endfor %}
+        </div>
+        {% if user.is_authenticated %}
+        <form method="post" action="{% url 'toggle_favourite' 'artist' artist.spotify_id %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.path }}">
+            {% if is_favourite %}
+                <button class="btn btn-accent fav-btn px-4"><i class="bi bi-heart-fill"></i> In your library</button>
+            {% else %}
+                <button class="btn btn-outline-light fav-btn px-4"><i class="bi bi-heart"></i> Save artist</button>
+            {% endif %}
+        </form>
+        {% endif %}
+    </div>
+
+    <div class="rating-box" title="Moodify community rating — rises as users save this artist">
+        <div class="score">{{ artist.popularity }}</div>
+        <div class="out-of">/ 100</div>
+        <div class="label">Rating</div>
+    </div>
+</div>
+
+<div class="section-title">Discography</div>
+{% if albums %}
+<div class="card-grid">
+    {% for album in albums %}
+    <a href="{% url 'album_detail' album.spotify_id %}" class="media-card">
+        {% if album.cover_url %}
+            <img src="{{ album.cover_url }}" class="cover" alt="{{ album.title }}">
+        {% else %}
+            <div class="cover d-flex align-items-center justify-content-center">
+                <i class="bi bi-vinyl" style="font-size:3rem;color:#555;"></i>
+            </div>
+        {% endif %}
+        <div class="title">{{ album.title }}</div>
+        <div class="subtitle">{{ album.release_year|default:"—" }} · {{ album.album_type }}</div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+    <p class="text-secondary">No albums stored for this artist.</p>
+{% endif %}
+{% endblock %}

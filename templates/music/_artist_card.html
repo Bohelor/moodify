@@ -1,0 +1,14 @@
+{# reusable spotify-style artist card. pulled into a few pages via {% include %}. #}
+<a href="{% url 'artist_detail' artist.spotify_id %}" class="media-card round">
+    {% if artist.image_url %}
+        <img src="{{ artist.image_url }}" class="cover" alt="{{ artist.name }}">
+    {% else %}
+        <div class="cover d-flex align-items-center justify-content-center">
+            <i class="bi bi-person-fill" style="font-size:3rem;color:#555;"></i>
+        </div>
+    {% endif %}
+    <div class="title">{{ artist.name }}</div>
+    <div class="subtitle">
+        {% if artist.primary_genre %}{{ artist.primary_genre }}{% else %}Artist{% endif %}
+    </div>
+</a>

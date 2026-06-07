@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}For You — Moodify{% endblock %}
+
+{% block content %}
+<div class="section-title"><i class="bi bi-stars text-accent me-2"></i>Made for {{ user.username }}</div>
+{% if top_genres %}
+    <p class="text-secondary mb-3">Based on the genres you like:
+        {% for g in top_genres %}<span class="pill pill-accent">{{ g }}</span>{% endfor %}
+    </p>
+{% endif %}
+
+<div class="section-title">Because of your genres</div>
+{% if by_genre %}
+<div class="card-grid">
+    {% for artist in by_genre %}{% include "music/_artist_card.html" with artist=artist %}{% endfor %}
+</div>
+{% else %}
+    <p class="text-secondary">Save a few artists first, then we can match your genres.</p>
+{% endif %}
+
+<div class="section-title">Popular artists you haven't saved</div>
+{% if by_popularity %}
+<div class="card-grid">
+    {% for artist in by_popularity %}{% include "music/_artist_card.html" with artist=artist %}{% endfor %}
+</div>
+{% else %}
+    <p class="text-secondary">Nothing to suggest right now.</p>
+{% endif %}
+{% endblock %}

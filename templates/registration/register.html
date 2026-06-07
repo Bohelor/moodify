@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}Sign up — Moodify{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    <h2><i class="bi bi-vinyl-fill text-accent"></i> Create your account</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button class="btn btn-accent w-100 rounded-pill py-2 mt-2">Sign up</button>
+    </form>
+    <p class="mt-4 text-center text-secondary">
+        Already have an account? <a href="{% url 'login' %}" class="text-accent">Log in</a>
+    </p>
+</div>
+{% endblock %}

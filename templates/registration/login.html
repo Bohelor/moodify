@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}Log in — Moodify{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    <h2><i class="bi bi-vinyl-fill text-accent"></i> Log in to Moodify</h2>
+    {% if form.errors %}
+        <div class="alert alert-danger">Wrong username or password. Please try again.</div>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button class="btn btn-accent w-100 rounded-pill py-2 mt-2">Log in</button>
+    </form>
+    <p class="mt-4 text-center text-secondary">
+        No account? <a href="{% url 'register' %}" class="text-accent">Sign up</a>
+    </p>
+</div>
+{% endblock %}

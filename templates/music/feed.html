@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Feed — Moodify{% endblock %}
+
+{% block content %}
+<div class="section-title"><i class="bi bi-rss-fill text-accent me-2"></i>Activity Feed</div>
+<p class="text-secondary">Recent favourites from people you follow.</p>
+
+<div class="row-list">
+    {% for fav in feed_items %}
+    <div class="list-row">
+        <div>
+            <a href="{% url 'profile' fav.user.username %}" class="lead">{{ fav.user.username }}</a>
+            <span class="sub">saved a {{ fav.kind }}:</span>
+            {% if fav.kind == 'artist' %}
+                <a href="{% url 'artist_detail' fav.item.spotify_id %}" class="text-accent">{{ fav.item.name }}</a>
+            {% elif fav.kind == 'album' %}
+                <a href="{% url 'album_detail' fav.item.spotify_id %}" class="text-accent">{{ fav.item.title }}</a>
+            {% else %}
+                <a href="{% url 'track_detail' fav.item.spotify_id %}" class="text-accent">{{ fav.item.title }}</a>
+            {% endif %}
+        </div>
+        <span class="sub">{{ fav.saved_at|date:"d M, H:i" }}</span>
+    </div>
+    {% empty %}
+        <p class="text-secondary">Nothing here yet. Follow some people from the
+            <a href="{% url 'people' %}" class="text-accent">People</a> page.</p>
+    {% endfor %}
+</div>
+{% endblock %}

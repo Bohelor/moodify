@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Search — Moodify{% endblock %}
+
+{% block content %}
+<div class="section-title">Search</div>
+
+<form method="get" class="d-flex flex-wrap gap-2 mb-4" style="max-width:640px;">
+    <input type="text" name="q" value="{{ form.q.value|default:'' }}"
+           class="form-control rounded-pill" style="flex:1 1 260px;"
+           placeholder="Artist, track or album..." required>
+    <select name="kind" class="form-select rounded-pill" style="flex:0 0 140px;">
+        <option value="artist" {% if kind == 'artist' %}selected{% endif %}>Artists</option>
+        <option value="track" {% if kind == 'track' %}selected{% endif %}>Tracks</option>
+        <option value="album" {% if kind == 'album' %}selected{% endif %}>Albums</option>
+    </select>
+    <button class="btn btn-accent rounded-pill px-4" type="submit">Search</button>
+</form>
+
+<div class="row-list">
+    {% for item in results %}
+        {% if kind == 'artist' %}
+            <a href="{% url 'artist_detail' item.id %}" class="list-row">
+                <div><i class="bi bi-person-fill text-secondary me-2"></i>
+                    <span class="lead">{{ item.name }}</span></div>
+                <span class="sub text-capitalize">{{ item.genres|join:", " }}</span>
+            </a>
+        {% elif kind == 'track' %}
+            <a href="{% url 'track_detail' item.id %}" class="list-row">
+                <div><i class="bi bi-music-note-beamed text-secondary me-2"></i>
+                    <span class="lead">{{ item.name }}</span></div>
+                <span class="sub">{{ item.artists.0.name }}</span>
+            </a>
+        {% else %}
+            <a href="{% url 'album_detail' item.id %}" class="list-row">
+                <div><i class="bi bi-vinyl text-secondary me-2"></i>
+                    <span class="lead">{{ item.name }}</span></div>
+                <span class="sub">{{ item.artists.0.name }}</span>
+            </a>
+        {% endif %}
+    {% empty %}
+        {% if form.q.value %}
+            <p class="text-secondary">No results found for "{{ form.q.value }}".</p>
+        {% else %}
+            <p class="text-secondary">Type something above to search Spotify.</p>
+        {% endif %}
+    {% endfor %}
+</div>
+{% endblock %}
